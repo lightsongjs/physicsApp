@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, getEntry } from 'astro:content';
+import { marked } from 'marked';
+
+export async function getStaticPaths() {
+  const sections = await getCollection('sections');
+  return sections.map((section) => ({
+    params: { section: section.id },
+    props: { section },
+  }));
+}
+
+const { section } = Astro.props;
+const { title, description, chapter: chapterSlug, icon } = section.data;
+
+// Get the parent chapter
+const chapter = await getEntry('chapters', chapterSlug);
+
+// Get all topics for this section
+const allTopics = await getCollection('topics');
+const topics = allTopics
+  .filter(t => t.data.section === section.id)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const contentHtml = await marked(section.body || '');
+---
+
+<BaseLayout title={`${title} - ${chapter.data.title}`}>
+  <!-- Header -->
+  <header class={`bg-gradient-to-br from-${chapter.data.color}-500 to-${chapter.data.color}-600 text-white px-6 py-10`}>
+    <div class="max-w-md mx-auto">
+      <a href={`/chapters/${chapterSlug}`} class="inline-flex items-center gap-2 text-white/80 hover:text-white mb-4 transition-colors">
+        <span class="material-symbols-outlined">arrow_back</span>
+        <span class="text-sm">{chapter.data.title}</span>
+      </a>
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-14 h-14 bg-white/20 backdrop-blur-sm rounded-lg flex items-center justify-center">
+          <span class="material-symbols-outlined text-3xl">{icon}</span>
+        </div>
+        <h1 class="text-3xl font-bold">{title}</h1>
+      </div>
+      <p class="text-white/90">{description}</p>
+    </div>
+  </header>
+
+
+  <!-- Topics Grid -->
+  <main class="max-w-md mx-auto px-4 py-8 pb-24">
+    <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary">article</span>
+      Teme
+    </h2>
+
+    <div class="grid grid-cols-1 gap-4">
+      {topics.map((topic) => (
+        <a
+          href={`/topics/${topic.id}`}
+          class="bg-white dark:bg-slate-800 rounded-xl p-5 border border-primary/5 shadow-sm hover:shadow-md hover:border-primary/20 transition-all group"
+        >
+          <div class="flex items-center gap-4">
+            <div class="bg-primary/10 p-3 rounded-lg group-hover:bg-primary/20 transition-colors">
+              <span class="material-symbols-outlined text-primary text-2xl">{topic.data.icon}</span>
+            </div>
+            <div class="flex-1">
+              <h3 class="font-bold text-lg text-slate-900 dark:text-white group-hover:text-primary transition-colors">
+                {topic.data.title}
+                {topic.data.symbol && <span class="text-slate-500"> ({topic.data.symbol})</span>}
+              </h3>
+              {topic.data.formula && (
+                <p class="text-sm text-slate-600 dark:text-slate-400 font-mono mt-1">
+                  {topic.data.formula}
+                </p>
+              )}
+            </div>
+            <span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">
+              arrow_forward
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="fixed bottom-0 left-0 right-0 bg-white dark:bg-background-dark border-t border-slate-200 dark:border-slate-800 px-6 py-3 flex justify-between items-center z-50">
+    <div class="max-w-md mx-auto w-full flex justify-between">
+      <a class="flex flex-col items-center gap-1 text-primary" href="/">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">book_2</span>
+        <span class="text-[10px] font-bold uppercase tracking-wider">Capitole</span>
+      </a>
+      <a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="/formulas">
+        <span class="material-symbols-outlined">functions</span>
+        <span class="text-[10px] font-bold uppercase tracking-wider">Formule</span>
+      </a>
+      <a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="/labs">
+        <span class="material-symbols-outlined">biotech</span>
+        <span class="text-[10px] font-bold uppercase tracking-wider">Laborator</span>
+      </a>
+      <a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="/profile">
+        <span class="material-symbols-outlined">account_circle</span>
+        <span class="text-[10px] font-bold uppercase tracking-wider">Profil</span>
+      </a>
+    </div>
+  </nav>
+</BaseLayout>

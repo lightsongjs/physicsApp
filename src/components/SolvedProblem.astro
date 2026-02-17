@@ -1,0 +1,116 @@
+---
+interface Props {
+  question: string;
+  data?: string;
+  formula?: string;
+  solution: string;
+  answer: string;
+}
+
+const { question, data, formula, solution, answer } = Astro.props;
+---
+
+<section class="bg-white dark:bg-slate-800 rounded-xl border-l-4 border-primary shadow-sm overflow-hidden">
+  <div class="p-5">
+    <h3 class="font-bold text-lg mb-4 flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary">calculate</span>
+      Problemă rezolvată
+    </h3>
+
+    <!-- Problem statement - always visible -->
+    <div class="bg-blue-50 dark:bg-blue-900/20 border-2 border-blue-200 dark:border-blue-800 rounded-lg p-4 mb-4">
+      <div class="font-semibold text-slate-900 dark:text-white mb-3" set:html={question} />
+      {data && <div class="text-sm text-slate-600 dark:text-slate-300 mb-2" set:html={data} />}
+      {formula && <div class="text-sm text-slate-600 dark:text-slate-300 italic" set:html={formula} />}
+    </div>
+
+    <div class="solved-problem-card">
+      <!-- Show solution button -->
+      <div class="solved-problem-front">
+        <button class="solved-problem-reveal-btn w-full bg-primary hover:bg-primary/90 text-white font-semibold py-3 px-4 rounded-lg transition-all flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined">visibility</span>
+          Arată soluția
+        </button>
+      </div>
+
+      <!-- The Solution -->
+      <div class="solved-problem-back">
+        <div class="space-y-4">
+          {solution && (
+            <div class="bg-slate-50 dark:bg-slate-700/50 rounded-lg p-4">
+              <div class="text-sm font-semibold text-primary mb-2">Rezolvare:</div>
+              <div class="prose prose-sm max-w-none dark:prose-invert" set:html={solution} />
+            </div>
+          )}
+
+          {answer && (
+            <div class="bg-green-50 dark:bg-green-900/20 border-2 border-green-300 dark:border-green-700 rounded-lg p-4">
+              <div class="text-sm font-semibold text-green-700 dark:text-green-400 mb-1">Răspuns:</div>
+              <div class="text-slate-900 dark:text-white font-medium" set:html={answer} />
+            </div>
+          )}
+        </div>
+
+        <button class="solved-problem-hide-btn mt-4 w-full bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-white font-semibold py-3 px-4 rounded-lg transition-all flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined">visibility_off</span>
+          Ascunde soluția
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .solved-problem-card {
+    position: relative;
+  }
+
+  .solved-problem-front,
+  .solved-problem-back {
+    transition: opacity 0.3s ease, max-height 0.3s ease;
+  }
+
+  .solved-problem-front {
+    opacity: 1;
+    max-height: 200px;
+  }
+
+  .solved-problem-back {
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .solved-problem-card.flipped .solved-problem-front {
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .solved-problem-card.flipped .solved-problem-back {
+    opacity: 1;
+    max-height: 2000px;
+    pointer-events: auto;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const cards = document.querySelectorAll('.solved-problem-card');
+
+    cards.forEach(card => {
+      const revealBtn = card.querySelector('.solved-problem-reveal-btn');
+      const hideBtn = card.querySelector('.solved-problem-hide-btn');
+
+      revealBtn?.addEventListener('click', () => {
+        card.classList.add('flipped');
+      });
+
+      hideBtn?.addEventListener('click', () => {
+        card.classList.remove('flipped');
+      });
+    });
+  });
+</script>

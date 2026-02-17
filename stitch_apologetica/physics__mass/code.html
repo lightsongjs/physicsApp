@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Physics App - Mass (m)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#257bf4",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101722",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Lexend', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .icon-fill { font-variation-settings: 'FILL' 1; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<!-- Header / Top Nav -->
+<header class="sticky top-0 z-10 bg-white dark:bg-background-dark border-b border-primary/10 px-4 py-4 flex items-center justify-between">
+<button class="flex items-center justify-center p-2 rounded-full hover:bg-primary/10 text-primary transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-xl font-bold tracking-tight text-center flex-1">Mass (m)</h1>
+<div class="w-10"></div> <!-- Spacer for symmetry -->
+</header>
+<main class="flex-1 overflow-y-auto pb-24">
+<!-- Hero Section -->
+<div class="px-6 py-8 flex flex-col items-center text-center">
+<div class="w-32 h-32 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary text-6xl">balance</span>
+</div>
+<h2 class="text-3xl font-bold mb-2">Mass (m)</h2>
+<p class="text-lg text-slate-600 dark:text-slate-400 max-w-xs">The amount of matter in an object.</p>
+</div>
+<!-- Formula Relationship Card -->
+<div class="px-4 mb-6">
+<div class="bg-primary text-white p-6 rounded-xl shadow-lg shadow-primary/20">
+<h3 class="text-sm font-semibold uppercase tracking-wider mb-2 opacity-90">Relationship to Density</h3>
+<div class="flex items-center justify-between">
+<div class="text-2xl font-bold italic">ρ = m / V</div>
+<div class="text-sm bg-white/20 px-3 py-1 rounded-full backdrop-blur-sm">
+                        Mass (m) = Density (ρ) × Volume (V)
+                    </div>
+</div>
+<p class="mt-4 text-sm opacity-90">Mass is the "top" part of our density formula. If you increase mass while volume stays the same, density goes up!</p>
+</div>
+</div>
+<!-- Conversion Chart -->
+<div class="px-4 mb-6">
+<div class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-primary/10">
+<h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">straighten</span>
+                    Units &amp; Conversions
+                </h3>
+<div class="overflow-hidden rounded-lg border border-slate-100 dark:border-slate-700">
+<table class="w-full text-left text-sm">
+<thead class="bg-slate-50 dark:bg-slate-700/50">
+<tr>
+<th class="p-3 font-semibold">Unit</th>
+<th class="p-3 font-semibold">Symbol</th>
+<th class="p-3 font-semibold">Value</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-700">
+<tr>
+<td class="p-3">Kilogram</td>
+<td class="p-3 font-mono text-primary">kg</td>
+<td class="p-3">1,000 g</td>
+</tr>
+<tr>
+<td class="p-3">Gram</td>
+<td class="p-3 font-mono text-primary">g</td>
+<td class="p-3">1,000 mg</td>
+</tr>
+<tr>
+<td class="p-3">Milligram</td>
+<td class="p-3 font-mono text-primary">mg</td>
+<td class="p-3">0.001 g</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Mass vs Weight Comparison -->
+<div class="px-4 mb-6">
+<div class="bg-blue-50 dark:bg-primary/10 border-2 border-primary/20 rounded-xl p-6 relative overflow-hidden">
+<div class="flex items-start gap-4">
+<div class="bg-primary text-white p-2 rounded-lg">
+<span class="material-symbols-outlined">rocket_launch</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-primary mb-1">Mass vs. Weight</h3>
+<p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                            Unlike weight, <span class="font-bold">mass never changes</span> based on where you are! 
+                            Your weight changes on the Moon because gravity is weaker, but your <span class="underline decoration-primary/50 underline-offset-4">mass stays exactly the same</span> because you still have the same amount of "stuff" inside you.
+                        </p>
+</div>
+</div>
+<!-- Visual Decoration -->
+<div class="absolute -bottom-4 -right-4 opacity-10">
+<span class="material-symbols-outlined text-9xl">public</span>
+</div>
+</div>
+</div>
+<!-- Quick Quiz Section -->
+<div class="px-4 mb-8">
+<div class="bg-white dark:bg-slate-800 p-6 rounded-xl border-t-4 border-primary shadow-sm">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary icon-fill">quiz</span>
+<h3 class="text-lg font-bold tracking-tight">Quick Question</h3>
+</div>
+<p class="text-slate-700 dark:text-slate-300 mb-6">
+                    If you travel from Earth to Mars, does your <span class="italic font-medium">mass</span> change?
+                </p>
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-3 rounded-lg transition-all flex items-center justify-center gap-2">
+                    Check Your Answer
+                </button>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white dark:bg-background-dark border-t border-slate-200 dark:border-slate-800 px-4 pb-6 pt-2 flex justify-around items-center">
+<a class="flex flex-col items-center gap-1 text-slate-400 transition-colors" href="#">
+<span class="material-symbols-outlined">calculate</span>
+<span class="text-[10px] font-medium uppercase tracking-widest">Density</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary transition-colors" href="#">
+<span class="material-symbols-outlined icon-fill">scale</span>
+<span class="text-[10px] font-medium uppercase tracking-widest">Mass</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 transition-colors" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-[10px] font-medium uppercase tracking-widest">Volume</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 transition-colors" href="#">
+<span class="material-symbols-outlined">extension</span>
+<span class="text-[10px] font-medium uppercase tracking-widest">Quiz</span>
+</a>
+</nav>
+<!-- Abstract Background Pattern (Subtle) -->
+<div class="fixed inset-0 pointer-events-none -z-10 opacity-5">
+<div class="absolute top-10 left-10 w-64 h-64 bg-primary rounded-full blur-3xl"></div>
+<div class="absolute bottom-20 right-10 w-96 h-96 bg-primary rounded-full blur-3xl"></div>
+</div>
+</body></html>

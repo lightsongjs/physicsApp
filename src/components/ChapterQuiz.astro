@@ -1,0 +1,289 @@
+---
+interface Props {
+  questions: Array<{
+    question: string;
+    options: string[];
+    correctAnswer: string;
+  }>;
+  chapterTitle: string;
+}
+
+const { questions, chapterTitle } = Astro.props;
+const quizId = `chapter-quiz-${Math.random().toString(36).substr(2, 9)}`;
+---
+
+<div class="max-w-md mx-auto px-4 py-8 pb-24" data-chapter-quiz={quizId}>
+  <!-- Quiz Header -->
+  <div class="bg-white dark:bg-slate-800 rounded-xl p-6 mb-6 border border-primary/5 shadow-sm">
+    <div class="flex items-center gap-3 mb-4">
+      <span class="material-symbols-outlined text-purple-600 text-3xl">quiz</span>
+      <div>
+        <h2 class="text-2xl font-bold">Quiz: {chapterTitle}</h2>
+        <p class="text-slate-600 dark:text-slate-400 text-sm">
+          <span class="quiz-current">1</span>/{questions.length} întrebări
+        </p>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2">
+      <div class="quiz-progress bg-purple-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+    </div>
+  </div>
+
+  <!-- Question Cards -->
+  <div class="quiz-questions space-y-6">
+    {questions.map((q, index) => (
+      <div class="quiz-question hidden" data-index={index}>
+        <div class="bg-white dark:bg-slate-800 rounded-xl border border-primary/5 shadow-sm overflow-hidden">
+          <!-- Question Front -->
+          <div class="quiz-front p-6">
+            <p class="text-lg font-semibold text-slate-800 dark:text-slate-200 mb-6">
+              {q.question}
+            </p>
+            <div class="space-y-3 mb-4">
+              {q.options.map((option, optIndex) => (
+                <button
+                  class="quiz-option w-full text-left p-4 border-2 border-slate-200 dark:border-slate-700 rounded-lg hover:border-purple-500 hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-all font-medium"
+                  data-option={option}
+                  data-question-index={index}
+                >
+                  {option}
+                </button>
+              ))}
+            </div>
+
+            <!-- Skip Button -->
+            <button
+              class="quiz-skip w-full py-3 text-slate-600 dark:text-slate-400 hover:text-purple-600 dark:hover:text-purple-400 font-medium transition-colors flex items-center justify-center gap-2"
+              data-question-index={index}
+            >
+              <span class="material-symbols-outlined text-lg">arrow_forward</span>
+              Sari peste această întrebare
+            </button>
+          </div>
+
+          <!-- Answer Back -->
+          <div class="quiz-back hidden p-6">
+            <div class="text-center mb-6">
+              <div class="quiz-result-icon mx-auto w-20 h-20 rounded-full flex items-center justify-center mb-4">
+                <span class="material-symbols-outlined text-5xl quiz-icon"></span>
+              </div>
+              <h3 class="text-2xl font-bold quiz-result-text mb-2"></h3>
+            </div>
+
+            <div class="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-4 mb-4 border border-purple-200 dark:border-purple-800">
+              <p class="text-sm font-semibold text-purple-700 dark:text-purple-400 mb-1">Răspuns corect:</p>
+              <p class="text-slate-800 dark:text-slate-200">{q.correctAnswer}</p>
+            </div>
+
+            <button class="quiz-next w-full bg-purple-600 text-white font-bold py-3 rounded-lg hover:bg-purple-700 transition-all">
+              {index < questions.length - 1 ? 'Următoarea întrebare' : 'Vezi rezultatele'}
+            </button>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <!-- Results Screen -->
+  <div class="quiz-results hidden">
+    <div class="bg-white dark:bg-slate-800 rounded-xl p-8 text-center border border-primary/5 shadow-lg">
+      <div class="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center">
+        <span class="material-symbols-outlined text-white text-5xl">emoji_events</span>
+      </div>
+
+      <h2 class="text-3xl font-bold mb-2">Felicitări!</h2>
+      <p class="text-slate-600 dark:text-slate-400 mb-6">Ai terminat quiz-ul</p>
+
+      <div class="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-6 mb-6">
+        <div class="text-5xl font-bold text-purple-600 mb-2">
+          <span class="quiz-score">0</span>/<span>{questions.length}</span>
+        </div>
+        <p class="text-slate-600 dark:text-slate-400">răspunsuri corecte</p>
+        <div class="mt-4 text-2xl font-bold quiz-percentage text-purple-600"></div>
+      </div>
+
+      <div class="space-y-3">
+        <button class="quiz-retry-all w-full bg-purple-600 text-white font-bold py-3 rounded-lg hover:bg-purple-700 transition-all">
+          Încearcă din nou
+        </button>
+        <a href={`/chapters/${chapterTitle.toLowerCase().replace(/\s+/g, '-')}`} class="block w-full bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold py-3 rounded-lg hover:bg-slate-300 dark:hover:bg-slate-600 transition-all">
+          Înapoi la capitol
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script define:vars={{ quizId, questions }}>
+  const quizEl = document.querySelector(`[data-chapter-quiz="${quizId}"]`);
+  if (!quizEl) throw new Error('Quiz element not found');
+
+  let currentQuestion = 0;
+  let score = 0;
+  const answers = new Array(questions.length).fill(null);
+  const skipped = new Set();
+
+  const progressBar = quizEl.querySelector('.quiz-progress');
+  const currentSpan = quizEl.querySelector('.quiz-current');
+  const questionCards = quizEl.querySelectorAll('.quiz-question');
+  const resultsScreen = quizEl.querySelector('.quiz-results');
+  const scoreEl = quizEl.querySelector('.quiz-score');
+  const percentageEl = quizEl.querySelector('.quiz-percentage');
+
+  function showQuestion(index) {
+    questionCards.forEach((card, i) => {
+      card.classList.toggle('hidden', i !== index);
+    });
+
+    currentQuestion = index;
+    currentSpan.textContent = index + 1;
+
+    const progress = ((index + 1) / questions.length) * 100;
+    progressBar.style.width = `${progress}%`;
+  }
+
+  function checkAnswer(questionIndex, selectedOption) {
+    const question = questions[questionIndex];
+    const isCorrect = selectedOption.trim() === question.correctAnswer.trim();
+
+    answers[questionIndex] = isCorrect;
+    if (isCorrect) score++;
+
+    const questionCard = questionCards[questionIndex];
+    const front = questionCard.querySelector('.quiz-front');
+    const back = questionCard.querySelector('.quiz-back');
+    const resultIcon = back.querySelector('.quiz-result-icon');
+    const resultText = back.querySelector('.quiz-result-text');
+    const icon = back.querySelector('.quiz-icon');
+
+    front.classList.add('hidden');
+    back.classList.remove('hidden');
+
+    if (isCorrect) {
+      resultIcon.classList.add('bg-green-100', 'dark:bg-green-900/30');
+      icon.classList.add('text-green-600');
+      icon.textContent = 'check_circle';
+      resultText.textContent = 'Corect!';
+      resultText.classList.add('text-green-600');
+    } else {
+      resultIcon.classList.add('bg-red-100', 'dark:bg-red-900/30');
+      icon.classList.add('text-red-600');
+      icon.textContent = 'cancel';
+      resultText.textContent = 'Greșit!';
+      resultText.classList.add('text-red-600');
+    }
+
+    questionCard.style.animation = 'flipCard 0.6s ease-in-out';
+  }
+
+  function skipQuestion(questionIndex) {
+    skipped.add(questionIndex);
+
+    // Find next unanswered question
+    let nextIndex = questionIndex + 1;
+    while (nextIndex < questions.length && answers[nextIndex] !== null) {
+      nextIndex++;
+    }
+
+    // If all questions ahead are answered, go to first skipped
+    if (nextIndex >= questions.length) {
+      const firstSkipped = Array.from(skipped).find(idx => answers[idx] === null);
+      if (firstSkipped !== undefined) {
+        showQuestion(firstSkipped);
+        return;
+      }
+      // All questions answered, show results
+      showResults();
+      return;
+    }
+
+    showQuestion(nextIndex);
+  }
+
+  function showResults() {
+    quizEl.querySelector('.quiz-questions').classList.add('hidden');
+    quizEl.querySelector('.bg-white.rounded-xl.p-6.mb-6').classList.add('hidden');
+    resultsScreen.classList.remove('hidden');
+
+    // Count only answered questions for score
+    const answeredCount = answers.filter(a => a !== null).length;
+    const correctCount = answers.filter(a => a === true).length;
+
+    scoreEl.textContent = correctCount;
+    quizEl.querySelector('.quiz-score').nextElementSibling.textContent = `/${answeredCount}`;
+
+    if (answeredCount > 0) {
+      const percentage = Math.round((correctCount / answeredCount) * 100);
+      percentageEl.textContent = `${percentage}%`;
+    } else {
+      percentageEl.textContent = '0%';
+    }
+  }
+
+  function resetQuiz() {
+    currentQuestion = 0;
+    score = 0;
+    answers.fill(null);
+    skipped.clear();
+
+    questionCards.forEach(card => {
+      const front = card.querySelector('.quiz-front');
+      const back = card.querySelector('.quiz-back');
+      const resultIcon = back.querySelector('.quiz-result-icon');
+      const resultText = back.querySelector('.quiz-result-text');
+      const icon = back.querySelector('.quiz-icon');
+
+      front.classList.remove('hidden');
+      back.classList.add('hidden');
+      resultIcon.classList.remove('bg-green-100', 'dark:bg-green-900/30', 'bg-red-100', 'dark:bg-red-900/30');
+      icon.classList.remove('text-green-600', 'text-red-600');
+      resultText.classList.remove('text-green-600', 'text-red-600');
+    });
+
+    resultsScreen.classList.add('hidden');
+    quizEl.querySelector('.quiz-questions').classList.remove('hidden');
+    quizEl.querySelector('.bg-white.rounded-xl.p-6.mb-6').classList.remove('hidden');
+    showQuestion(0);
+  }
+
+  // Event listeners
+  quizEl.querySelectorAll('.quiz-option').forEach(option => {
+    option.addEventListener('click', (e) => {
+      const questionIndex = parseInt(option.dataset.questionIndex);
+      const selectedOption = option.dataset.option;
+      checkAnswer(questionIndex, selectedOption);
+    });
+  });
+
+  quizEl.querySelectorAll('.quiz-next').forEach((btn, index) => {
+    btn.addEventListener('click', () => {
+      if (index < questions.length - 1) {
+        showQuestion(index + 1);
+      } else {
+        showResults();
+      }
+    });
+  });
+
+  quizEl.querySelectorAll('.quiz-skip').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      const questionIndex = parseInt(btn.dataset.questionIndex);
+      skipQuestion(questionIndex);
+    });
+  });
+
+  quizEl.querySelector('.quiz-retry-all')?.addEventListener('click', resetQuiz);
+
+  // Initialize
+  showQuestion(0);
+</script>
+
+<style>
+  @keyframes flipCard {
+    0% { transform: rotateY(0deg); }
+    50% { transform: rotateY(90deg); }
+    100% { transform: rotateY(0deg); }
+  }
+</style>

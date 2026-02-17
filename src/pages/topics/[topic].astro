@@ -1,0 +1,388 @@
+---
+import TopicLayout from '../../layouts/TopicLayout.astro';
+import Quiz from '../../components/Quiz.astro';
+import SolvedProblem from '../../components/SolvedProblem.astro';
+import { getCollection, getEntry } from 'astro:content';
+import { marked } from 'marked';
+
+export async function getStaticPaths() {
+  const topics = await getCollection('topics');
+  return topics.map((topic) => ({
+    params: { topic: topic.id },
+    props: { topic },
+  }));
+}
+
+const { topic } = Astro.props;
+const { title, symbol, icon, formula, section } = topic.data;
+
+// Get all topics from the same section for navigation
+const allTopics = await getCollection('topics');
+const sectionTopics = allTopics
+  .filter(t => t.data.section === section)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const currentIndex = sectionTopics.findIndex(t => t.id === topic.id);
+const previousTopic = currentIndex > 0 ? sectionTopics[currentIndex - 1] : null;
+const nextTopic = currentIndex < sectionTopics.length - 1 ? sectionTopics[currentIndex + 1] : null;
+
+// Parse the markdown content
+const rawContent = topic.body || '';
+const sections: Record<string, {title: string, content: string, type: string}> = {};
+
+// Extract all sections from markdown
+const lines = rawContent.split('\n');
+let currentSection = '';
+let currentTitle = '';
+
+for (let i = 0; i < lines.length; i++) {
+  const line = lines[i];
+
+  if (line.startsWith('## ')) {
+    currentTitle = line.replace('##', '').trim();
+
+    // Map titles to section types
+    if (currentTitle === 'Definiție') {
+      currentSection = 'definition';
+    } else if (currentTitle === 'Caracteristici cheie') {
+      currentSection = 'characteristics';
+    } else if (currentTitle === 'Formula') {
+      currentSection = 'formula';
+    } else if (currentTitle === 'Problemă rezolvată') {
+      currentSection = 'solved';
+    } else if (currentTitle === 'Curiozitate') {
+      currentSection = 'funFact';
+    } else if (currentTitle === 'Verifică-ți cunoștințele') {
+      currentSection = 'quiz';
+    } else {
+      // Generic section
+      currentSection = currentTitle.toLowerCase().replace(/\s+/g, '-');
+    }
+
+    if (!sections[currentSection]) {
+      sections[currentSection] = {
+        title: currentTitle,
+        content: '',
+        type: ['definition', 'characteristics', 'formula', 'solved', 'funFact', 'quiz'].includes(currentSection) ? currentSection : 'generic'
+      };
+    }
+    continue;
+  }
+
+  if (currentSection && !line.startsWith('##')) {
+    sections[currentSection].content += line + '\n';
+  }
+}
+
+// Helper function to convert simple table format to HTML
+function convertSimpleTables(markdown: string): string {
+  const tableRegex = /::table\n([\s\S]*?)::/g;
+
+  return markdown.replace(tableRegex, (match, content) => {
+    const lines = content.trim().split('\n').filter((line: string) => line.trim());
+    if (lines.length === 0) return '';
+
+    const headers = lines[0].split('|').map((h: string) => h.trim());
+    const rows = lines.slice(1).map((line: string) =>
+      line.split('|').map((cell: string) => cell.trim())
+    );
+
+    let html = '<div class="overflow-x-auto my-4"><table class="min-w-full border-collapse">';
+
+    // Header
+    html += '<thead class="bg-primary/10"><tr>';
+    headers.forEach((header: string) => {
+      html += `<th class="border border-slate-300 dark:border-slate-600 px-4 py-2 text-left font-semibold text-slate-900 dark:text-white">${header}</th>`;
+    });
+    html += '</tr></thead>';
+
+    // Body
+    html += '<tbody>';
+    rows.forEach((row: string[], i: number) => {
+      html += `<tr class="${i % 2 === 0 ? 'bg-white dark:bg-slate-800' : 'bg-slate-50 dark:bg-slate-700/50'}">`;
+      row.forEach((cell: string) => {
+        html += `<td class="border border-slate-300 dark:border-slate-600 px-4 py-2 text-slate-700 dark:text-slate-300">${cell}</td>`;
+      });
+      html += '</tr>';
+    });
+    html += '</tbody></table></div>';
+
+    return html;
+  });
+}
+
+// Convert markdown to HTML (with simple table support)
+const definitionHtml = sections.definition ? await marked(convertSimpleTables(sections.definition.content)) : '';
+const characteristicsHtml = sections.characteristics ? await marked(convertSimpleTables(sections.characteristics.content)) : '';
+const formulaHtml = sections.formula ? await marked(convertSimpleTables(sections.formula.content)) : '';
+const funFactHtml = sections.funFact ? await marked(convertSimpleTables(sections.funFact.content)) : '';
+
+// Convert all generic sections to HTML
+const genericSections = Object.entries(sections)
+  .filter(([key, data]) => data.type === 'generic')
+  .map(([key, data]) => ({
+    key,
+    title: data.title,
+    html: marked(convertSimpleTables(data.content))
+  }));
+
+// Parse solved problem section
+let solvedProblemData = null;
+if (sections.solved) {
+  const solvedLines = sections.solved.content.trim().split('\n');
+
+  let question = '';
+  let data = '';
+  let problemFormula = '';
+  let solution = '';
+  let answer = '';
+
+  let currentPart = '';
+  let buffer = '';
+
+  for (const line of solvedLines) {
+    if (line.startsWith('**Întrebare:**')) {
+      if (currentPart && buffer) {
+        if (currentPart === 'data') data = buffer.trim();
+        else if (currentPart === 'formula') problemFormula = buffer.trim();
+        else if (currentPart === 'solution') solution = buffer.trim();
+        else if (currentPart === 'answer') answer = buffer.trim();
+      }
+      currentPart = 'question';
+      question = line.replace('**Întrebare:**', '').trim();
+      buffer = '';
+    } else if (line.startsWith('**Date:**')) {
+      if (currentPart && buffer) {
+        if (currentPart === 'solution') solution = buffer.trim();
+        else if (currentPart === 'answer') answer = buffer.trim();
+      }
+      currentPart = 'data';
+      buffer = '';
+    } else if (line.startsWith('**Formula:**')) {
+      if (currentPart && buffer) {
+        if (currentPart === 'data') data = buffer.trim();
+        else if (currentPart === 'solution') solution = buffer.trim();
+        else if (currentPart === 'answer') answer = buffer.trim();
+      }
+      currentPart = 'formula';
+      buffer = '';
+    } else if (line.startsWith('**Rezolvare:**')) {
+      if (currentPart && buffer) {
+        if (currentPart === 'data') data = buffer.trim();
+        else if (currentPart === 'formula') problemFormula = buffer.trim();
+        else if (currentPart === 'answer') answer = buffer.trim();
+      }
+      currentPart = 'solution';
+      buffer = '';
+    } else if (line.startsWith('**Răspuns:**')) {
+      if (currentPart && buffer) {
+        if (currentPart === 'data') data = buffer.trim();
+        else if (currentPart === 'formula') problemFormula = buffer.trim();
+        else if (currentPart === 'solution') solution = buffer.trim();
+      }
+      currentPart = 'answer';
+      buffer = '';
+    } else {
+      buffer += line + '\n';
+    }
+  }
+
+  // Save last buffer
+  if (currentPart && buffer) {
+    if (currentPart === 'data') data = buffer.trim();
+    else if (currentPart === 'formula') problemFormula = buffer.trim();
+    else if (currentPart === 'solution') solution = buffer.trim();
+    else if (currentPart === 'answer') answer = buffer.trim();
+  }
+
+  if (question) {
+    solvedProblemData = {
+      question: await marked(convertSimpleTables(question)),
+      data: data ? await marked(convertSimpleTables(data)) : '',
+      formula: problemFormula ? await marked(convertSimpleTables(problemFormula)) : '',
+      solution: solution ? await marked(convertSimpleTables(solution)) : '',
+      answer: answer ? await marked(convertSimpleTables(answer)) : '',
+    };
+  }
+}
+
+// Parse quiz section
+let quizData = null;
+if (sections.quiz) {
+  const quizLines = sections.quiz.content.trim().split('\n');
+  const questionMatch = quizLines.find(line => line.startsWith('**Întrebare:**'));
+  const question = questionMatch?.replace('**Întrebare:**', '').trim() || '';
+
+  const options = [];
+  let correctAnswer = '';
+
+  quizLines.forEach(line => {
+    // Match bullet points: - Option text
+    if (line.trim().startsWith('-') && !line.includes('**')) {
+      let optionText = line.trim().substring(1).trim();
+
+      // Check if this option has * (correct answer marker)
+      if (optionText.endsWith('*')) {
+        correctAnswer = optionText.replace(/\s*\*\s*$/, '').trim();
+        optionText = correctAnswer; // Remove * from display
+      }
+
+      options.push(optionText);
+    }
+  });
+
+  if (question && options.length > 0 && correctAnswer) {
+    quizData = { question, options, correctAnswer };
+  }
+}
+---
+
+<TopicLayout title={title} symbol={symbol} icon={icon}>
+  <!-- Big Formula Card with Explanation -->
+  {sections.formula && (
+    <section class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-primary/5 overflow-hidden">
+      <div class="bg-primary px-6 py-3 flex items-center justify-between text-white">
+        <span class="text-sm font-medium">Formula</span>
+        <span class="material-symbols-outlined text-sm">functions</span>
+      </div>
+      <div class="p-6">
+        <!-- Formula Display -->
+        <div class="flex items-center justify-center mb-6">
+          {formula && (
+            (() => {
+              // Extract right side of formula (after =)
+              const parts = formula.includes('=') ? formula.split('=') : [formula];
+              const leftSide = parts[0]?.trim() || symbol;
+              const rightSide = parts[1]?.trim() || parts[0]?.trim();
+
+              return (
+                <div class="text-5xl font-bold text-slate-900 dark:text-white flex items-center gap-4">
+                  <span>{leftSide}</span>
+                  <span class="text-slate-400">=</span>
+                  {rightSide.includes('/') ? (
+                    <div class="flex flex-col items-center">
+                      <span class="border-b-2 border-slate-900 dark:border-white pb-1 px-4">
+                        {rightSide.split('/')[0].trim()}
+                      </span>
+                      <span class="pt-1 px-4">
+                        {rightSide.split('/')[1].trim()}
+                      </span>
+                    </div>
+                  ) : (
+                    <span>{rightSide}</span>
+                  )}
+                </div>
+              );
+            })()
+          )}
+        </div>
+        <!-- Formula Explanation -->
+        <div class="prose prose-sm max-w-none dark:prose-invert [&_ul]:list-none [&_ul]:pl-0 [&_li]:mb-2" set:html={formulaHtml} />
+      </div>
+    </section>
+  )}
+
+  <!-- Definition -->
+  {sections.definition && (
+    <div class="bg-white dark:bg-slate-800 p-5 rounded-xl border border-primary/5 shadow-sm">
+      <h3 class="font-bold text-lg mb-2 flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary text-xl">menu_book</span>
+        Definiție
+      </h3>
+      <div class="text-slate-600 dark:text-slate-300 leading-relaxed prose prose-sm max-w-none" set:html={definitionHtml} />
+    </div>
+  )}
+
+  <!-- Characteristics -->
+  {sections.characteristics && (
+    <div class="bg-white dark:bg-slate-800 p-5 rounded-xl border border-primary/5 shadow-sm">
+      <h3 class="font-bold text-lg mb-3 flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary text-xl">list_alt</span>
+        Caracteristici cheie
+      </h3>
+      <div class="text-slate-600 dark:text-slate-300 prose prose-sm max-w-none [&_ul]:list-none [&_ul]:space-y-2 [&_li]:flex [&_li]:items-start [&_li]:gap-2 [&_li]:before:content-['•'] [&_li]:before:text-primary [&_li]:before:font-bold [&_li]:before:text-lg" set:html={characteristicsHtml} />
+    </div>
+  )}
+
+
+  <!-- Solved Problem Section -->
+  {solvedProblemData && (
+    <SolvedProblem
+      question={solvedProblemData.question}
+      data={solvedProblemData.data}
+      formula={solvedProblemData.formula}
+      solution={solvedProblemData.solution}
+      answer={solvedProblemData.answer}
+    />
+  )}
+
+  <!-- Generic Sections (like "Temperaturi de referință") -->
+  {genericSections.map(async (section) => (
+    <div class="bg-white dark:bg-slate-800 p-5 rounded-xl border border-primary/5 shadow-sm">
+      <h3 class="font-bold text-lg mb-3 flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary text-xl">description</span>
+        {section.title}
+      </h3>
+      <div class="text-slate-600 dark:text-slate-300 prose prose-sm max-w-none dark:prose-invert" set:html={await section.html} />
+    </div>
+  ))}
+
+  <!-- Fun Fact Card -->
+  {sections.funFact && (
+    <section class="relative overflow-hidden bg-primary rounded-xl p-5 text-white shadow-lg shadow-primary/20">
+      <div class="relative z-10 flex items-start gap-4">
+        <div class="bg-white/20 p-2 rounded-lg backdrop-blur-sm">
+          <span class="material-symbols-outlined text-white text-2xl">auto_awesome</span>
+        </div>
+        <div>
+          <h3 class="font-bold text-lg mb-1">Curiozitate!</h3>
+          <div class="text-white/90 text-sm leading-relaxed" set:html={funFactHtml} />
+        </div>
+      </div>
+      <div class="absolute -right-4 -bottom-4 w-24 h-24 bg-white/10 rounded-full blur-2xl"></div>
+    </section>
+  )}
+
+  <!-- Quiz Section -->
+  {quizData && (
+    <Quiz
+      question={quizData.question}
+      options={quizData.options}
+      correctAnswer={quizData.correctAnswer}
+    />
+  )}
+
+  <!-- Navigation -->
+  <nav class="flex gap-3 mt-6">
+    {previousTopic && (
+      <a
+        href={`/topics/${previousTopic.id}`}
+        class="flex-1 bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-all hover:border-primary group"
+      >
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">arrow_back</span>
+          <div class="text-left">
+            <div class="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-wide">Anterior</div>
+            <div class="font-semibold text-slate-900 dark:text-white text-sm">{previousTopic.data.title}</div>
+          </div>
+        </div>
+      </a>
+    )}
+    {!previousTopic && <div class="flex-1"></div>}
+
+    {nextTopic && (
+      <a
+        href={`/topics/${nextTopic.id}`}
+        class="flex-1 bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-all hover:border-primary group"
+      >
+        <div class="flex items-center justify-end gap-3">
+          <div class="text-right">
+            <div class="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-wide">Următor</div>
+            <div class="font-semibold text-slate-900 dark:text-white text-sm">{nextTopic.data.title}</div>
+          </div>
+          <span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">arrow_forward</span>
+        </div>
+      </a>
+    )}
+  </nav>
+</TopicLayout>

@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChapterQuiz from '../../../components/ChapterQuiz.astro';
+import { getCollection, getEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const chapters = await getCollection('chapters');
+  return chapters.map((chapter) => ({
+    params: { chapter: chapter.id },
+    props: { chapter },
+  }));
+}
+
+const { chapter } = Astro.props;
+
+// Get all sections for this chapter
+const allSections = await getCollection('sections');
+const sections = allSections
+  .filter(s => s.data.chapter === chapter.id)
+  .sort((a, b) => a.data.order - b.data.order);
+
+// Get all topics from these sections
+const allTopics = await getCollection('topics');
+const chapterTopics = allTopics.filter(t =>
+  sections.some(s => s.id === t.data.section)
+);
+
+// Extract quiz questions from all topics
+const questions = [];
+for (const topic of chapterTopics) {
+  const content = topic.body || '';
+  const lines = content.split('\n');
+
+  let inQuiz = false;
+  let question = '';
+  const options = [];
+  let correctAnswer = '';
+
+  for (const line of lines) {
+    if (line.includes('## Verifică-ți cunoștințele')) {
+      inQuiz = true;
+      continue;
+    }
+
+    if (inQuiz) {
+      if (line.startsWith('**Întrebare:**')) {
+        question = line.replace('**Întrebare:**', '').trim();
+      } else if (line.trim().startsWith('-') && !line.includes('**')) {
+        let optionText = line.trim().substring(1).trim();
+        if (optionText.endsWith('*')) {
+          correctAnswer = optionText.replace(/\s*\*\s*$/, '').trim();
+          optionText = correctAnswer;
+        }
+        options.push(optionText);
+      }
+    }
+  }
+
+  if (question && options.length > 0 && correctAnswer) {
+    questions.push({ question, options, correctAnswer });
+  }
+}
+---
+
+<BaseLayout title={`Quiz: ${chapter.data.title}`}>
+  <!-- Header -->
+  <header class={`bg-gradient-to-br from-purple-500 to-purple-600 text-white px-6 py-8`}>
+    <div class="max-w-md mx-auto">
+      <a href={`/chapters/${chapter.id}`} class="inline-flex items-center gap-2 text-white/80 hover:text-white mb-4 transition-colors">
+        <span class="material-symbols-outlined">arrow_back</span>
+        <span class="text-sm">Înapoi la {chapter.data.title}</span>
+      </a>
+      <div class="flex items-center gap-4">
+        <div class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
+          <span class="material-symbols-outlined text-4xl">quiz</span>
+        </div>
+        <div>
+          <h1 class="text-3xl font-bold">Quiz Final</h1>
+          <p class="text-white/90">{chapter.data.title}</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <ChapterQuiz questions={questions} chapterTitle={chapter.data.title} />
+
+  <!-- Bottom Navigation -->
+  <nav class="fixed bottom-0 left-0 right-0 bg-white dark:bg-background-dark border-t border-slate-200 dark:border-slate-800 px-6 py-3 flex justify-between items-center z-50">
+    <div class="max-w-md mx-auto w-full flex justify-between">
+      <a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="/">
+        <span class="material-symbols-outlined">book_2</span>
+        <span class="text-[10px] font-bold uppercase tracking-wider">Capitole</span>
+      </a>
+      <a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="/formulas">
+        <span class="material-symbols-outlined">functions</span>
+        <span class="text-[10px] font-bold uppercase tracking-wider">Formule</span>
+      </a>
+      <a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="/labs">
+        <span class="material-symbols-outlined">biotech</span>
+        <span class="text-[10px] font-bold uppercase tracking-wider">Laborator</span>
+      </a>
+      <a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="/profile">
+        <span class="material-symbols-outlined">account_circle</span>
+        <span class="text-[10px] font-bold uppercase tracking-wider">Profil</span>
+      </a>
+    </div>
+  </nav>
+</BaseLayout>

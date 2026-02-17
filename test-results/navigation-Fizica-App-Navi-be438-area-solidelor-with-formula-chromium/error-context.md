@@ -1,0 +1,169 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link "arrow_back" [ref=e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e5]: arrow_back
+      - generic [ref=e6]:
+        - generic [ref=e7]: search
+        - textbox "Caută în fizică..." [ref=e8]
+  - main [ref=e9]:
+    - generic [ref=e10]:
+      - heading "Dilatarea solidelor" [level=1] [ref=e11]
+      - generic [ref=e13]: straighten
+    - generic [ref=e14]:
+      - generic [ref=e15]:
+        - generic [ref=e16]: Δl = l₀ · α · Δt
+        - paragraph [ref=e17]: Formula principală pentru dilatarea solidelor
+      - generic [ref=e18]:
+        - generic [ref=e19]: Concept de bază
+        - generic [ref=e20]: info
+    - generic [ref=e21]:
+      - generic [ref=e22]:
+        - heading "menu_book Definiție" [level=3] [ref=e23]:
+          - generic [ref=e24]: menu_book
+          - text: Definiție
+        - paragraph [ref=e26]: Dilatarea termică a solidelor este fenomenul prin care dimensiunile unui corp solid cresc când temperatura sa crește.
+      - generic [ref=e27]:
+        - heading "list_alt Caracteristici cheie" [level=3] [ref=e28]:
+          - generic [ref=e29]: list_alt
+          - text: Caracteristici cheie
+        - list [ref=e31]:
+          - listitem [ref=e32]:
+            - text: Dilatarea este
+            - strong [ref=e33]: proporțională
+            - text: cu creșterea temperaturii
+          - listitem [ref=e34]:
+            - text: Fiecare material are un
+            - strong [ref=e35]: coeficient de dilatare
+            - text: specific (α)
+          - listitem [ref=e36]:
+            - text: Solidele se pot dilata în
+            - strong [ref=e37]: lungime
+            - text: (dilatare liniară),
+            - strong [ref=e38]: suprafață
+            - text: sau
+            - strong [ref=e39]: volum
+    - generic [ref=e40]:
+      - heading "functions Formula" [level=3] [ref=e41]:
+        - generic [ref=e42]: functions
+        - text: Formula
+      - generic [ref=e43]:
+        - paragraph [ref=e44]:
+          - strong [ref=e45]: Δl = l₀ · α · Δt
+        - paragraph [ref=e46]: "Unde:"
+        - list [ref=e47]:
+          - listitem [ref=e48]:
+            - strong [ref=e49]: Δl
+            - text: = variația lungimii (m)
+          - listitem [ref=e50]:
+            - strong [ref=e51]: l₀
+            - text: = lungimea inițială (m)
+          - listitem [ref=e52]:
+            - strong [ref=e53]: α
+            - text: = coeficientul de dilatare liniară (1/°C sau 1/K)
+          - listitem [ref=e54]:
+            - strong [ref=e55]: Δt
+            - text: = variația temperaturii (°C sau K)
+        - table [ref=e56]:
+          - rowgroup [ref=e57]:
+            - row "Material α (1/°C)" [ref=e58]:
+              - columnheader "Material" [ref=e59]
+              - columnheader "α (1/°C)" [ref=e60]
+          - rowgroup [ref=e61]:
+            - row "Aluminiu 0.000024" [ref=e62]:
+              - cell "Aluminiu" [ref=e63]
+              - cell "0.000024" [ref=e64]
+            - row "Cupru 0.000017" [ref=e65]:
+              - cell "Cupru" [ref=e66]
+              - cell "0.000017" [ref=e67]
+            - row "Fier 0.000012" [ref=e68]:
+              - cell "Fier" [ref=e69]
+              - cell "0.000012" [ref=e70]
+            - row "Sticlă 0.000009" [ref=e71]:
+              - cell "Sticlă" [ref=e72]
+              - cell "0.000009" [ref=e73]
+            - row "Beton 0.000012" [ref=e74]:
+              - cell "Beton" [ref=e75]
+              - cell "0.000012" [ref=e76]
+    - generic [ref=e78]:
+      - heading "calculate Problemă rezolvată" [level=3] [ref=e79]:
+        - generic [ref=e80]: calculate
+        - text: Problemă rezolvată
+      - generic [ref=e81]:
+        - paragraph [ref=e82]:
+          - strong [ref=e83]: "Întrebare:"
+          - text: O bară de fier de 10 m lungime se încălzește de la 20°C la 100°C. Cu cât crește lungimea sa? (α = 0.000012 1/°C)
+        - paragraph [ref=e84]:
+          - strong [ref=e85]: "Date:"
+        - list [ref=e86]:
+          - listitem [ref=e87]: l₀ = 10 m
+          - listitem [ref=e88]: t₁ = 20°C
+          - listitem [ref=e89]: t₂ = 100°C
+          - listitem [ref=e90]: α = 0.000012 1/°C
+        - paragraph [ref=e91]:
+          - strong [ref=e92]: "Formula:"
+          - text: Δl = l₀ · α · Δt
+        - paragraph [ref=e93]:
+          - strong [ref=e94]: "Rezolvare:"
+        - list [ref=e95]:
+          - listitem [ref=e96]: Δt = t₂ - t₁ = 100 - 20 = 80°C
+          - listitem [ref=e97]: Δl = 10 × 0.000012 × 80
+          - listitem [ref=e98]: Δl = 0.0096 m = 9.6 mm
+        - paragraph [ref=e99]:
+          - strong [ref=e100]: "Răspuns:"
+          - text: Bara crește cu
+          - strong [ref=e101]: 9.6 mm
+          - text: .
+        - list [ref=e102]:
+          - listitem [ref=e103]:
+            - strong [ref=e104]: Șinele de cale ferată
+            - text: "- lăsăm spații între ele (rosturi)"
+          - listitem [ref=e105]:
+            - strong [ref=e106]: Podurile metalice
+            - text: "- au rosturi de dilatare"
+          - listitem [ref=e107]:
+            - strong [ref=e108]: Conducte de apă caldă
+            - text: "- se lasă spații pentru dilatare"
+          - listitem [ref=e109]:
+            - strong [ref=e110]: Liniile electrice
+            - text: "- sunt montate mai lăsate vara"
+    - generic [ref=e112]:
+      - generic [ref=e114]: auto_awesome
+      - generic [ref=e115]:
+        - heading "Curiozitate!" [level=3] [ref=e116]
+        - paragraph [ref=e118]: Turnul Eiffel poate crește cu până la 15 cm vara din cauza dilatării termice a fierului!
+    - generic [ref=e120]:
+      - heading "quiz Verifică-ți cunoștințele" [level=3] [ref=e121]:
+        - generic [ref=e122]: quiz
+        - text: Verifică-ți cunoștințele
+      - generic [ref=e123]:
+        - paragraph [ref=e124]:
+          - strong [ref=e125]: "Întrebare:"
+          - text: Ce se întâmplă cu dimensiunile unui solid când temperatura crește?
+        - paragraph [ref=e126]: a) Scad b) Rămân constante c) Cresc
+        - paragraph [ref=e127]:
+          - strong [ref=e128]: "Răspuns corect:"
+          - text: c) Cresc - solidele se dilată când sunt încălzite
+  - navigation [ref=e129]:
+    - generic [ref=e130]:
+      - link "book_2 Teme" [ref=e131] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e132]: book_2
+        - generic [ref=e133]: Teme
+      - link "functions Formule" [ref=e134] [cursor=pointer]:
+        - /url: /formulas
+        - generic [ref=e135]: functions
+        - generic [ref=e136]: Formule
+      - link "biotech Laborator" [ref=e137] [cursor=pointer]:
+        - /url: /labs
+        - generic [ref=e138]: biotech
+        - generic [ref=e139]: Laborator
+      - link "account_circle Profil" [ref=e140] [cursor=pointer]:
+        - /url: /profile
+        - generic [ref=e141]: account_circle
+        - generic [ref=e142]: Profil
+```

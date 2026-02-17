@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const chapters = await getCollection('chapters');
+const sortedChapters = chapters.sort((a, b) => a.data.order - b.data.order);
+
+// Get section and topic counts for each chapter
+const allSections = await getCollection('sections');
+const allTopics = await getCollection('topics');
+
+const chapterStats = new Map();
+sortedChapters.forEach(chapter => {
+  const sections = allSections.filter(s => s.data.chapter === chapter.id);
+  const sectionIds = sections.map(s => s.id);
+  const topics = allTopics.filter(t => sectionIds.includes(t.data.section));
+
+  chapterStats.set(chapter.id, {
+    sectionCount: sections.length,
+    topicCount: topics.length,
+  });
+});
+---
+
+<BaseLayout title="Fizica pentru clasa a VI-a">
+  <!-- Hero Section -->
+  <header class="bg-gradient-to-br from-primary to-blue-600 text-white px-6 py-12">
+    <div class="max-w-md mx-auto text-center">
+      <div class="w-20 h-20 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center mx-auto mb-4">
+        <span class="material-symbols-outlined text-5xl">science</span>
+      </div>
+      <h1 class="text-4xl font-bold mb-3">Fizica pentru clasa a VI-a</h1>
+      <p class="text-white/90 text-lg">Descoperă lumea fizicii într-un mod interactiv și distractiv!</p>
+    </div>
+  </header>
+
+  <!-- Search Bar -->
+  <div class="max-w-md mx-auto px-4 -mt-6">
+    <div class="relative">
+      <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+      <input
+        type="text"
+        placeholder="Caută teme, formule, experimente..."
+        class="w-full pl-12 pr-4 py-4 bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+      />
+    </div>
+  </div>
+
+  <!-- Chapters Grid -->
+  <main class="max-w-md mx-auto px-4 py-8 pb-24">
+    <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary">auto_stories</span>
+      Capitole
+    </h2>
+
+    <div class="grid grid-cols-1 gap-4">
+      {sortedChapters.map((chapter) => {
+        const stats = chapterStats.get(chapter.id) || { sectionCount: 0, topicCount: 0 };
+        const colorClasses = {
+          blue: 'from-blue-500 to-blue-600',
+          orange: 'from-orange-500 to-orange-600',
+          purple: 'from-purple-500 to-purple-600',
+          green: 'from-green-500 to-green-600',
+        };
+        const gradientClass = colorClasses[chapter.data.color] || 'from-primary to-blue-600';
+
+        return (
+          <a
+            href={`/chapters/${chapter.id}`}
+            class="bg-white dark:bg-slate-800 rounded-xl overflow-hidden border border-primary/5 shadow-sm hover:shadow-lg transition-all group"
+          >
+            <div class={`bg-gradient-to-r ${gradientClass} p-4 text-white`}>
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-lg flex items-center justify-center">
+                  <span class="material-symbols-outlined text-2xl">{chapter.data.icon}</span>
+                </div>
+                <div>
+                  <h3 class="font-bold text-xl">{chapter.data.title}</h3>
+                  <p class="text-sm text-white/80">{chapter.data.description}</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-4">
+              <div class="flex items-center gap-4 text-sm text-slate-600 dark:text-slate-400">
+                <div class="flex items-center gap-1">
+                  <span class="material-symbols-outlined text-base">folder</span>
+                  <span>{stats.sectionCount} secțiuni</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <span class="material-symbols-outlined text-base">article</span>
+                  <span>{stats.topicCount} teme</span>
+                </div>
+              </div>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+
+    <!-- Quick Access Cards -->
+    <div class="grid grid-cols-2 gap-4 mt-8">
+      <a
+        href="/formulas"
+        class="bg-gradient-to-br from-purple-500 to-purple-600 text-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all"
+      >
+        <span class="material-symbols-outlined text-4xl mb-2">functions</span>
+        <h3 class="font-bold text-lg">Formule</h3>
+        <p class="text-sm text-white/80 mt-1">Toate formulele</p>
+      </a>
+
+      <a
+        href="/labs"
+        class="bg-gradient-to-br from-green-500 to-green-600 text-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all"
+      >
+        <span class="material-symbols-outlined text-4xl mb-2">biotech</span>
+        <h3 class="font-bold text-lg">Laborator</h3>
+        <p class="text-sm text-white/80 mt-1">Experimente</p>
+      </a>
+    </div>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="fixed bottom-0 left-0 right-0 bg-white dark:bg-background-dark border-t border-slate-200 dark:border-slate-800 px-6 py-3 flex justify-between items-center z-50">
+    <div class="max-w-md mx-auto w-full flex justify-between">
+      <a class="flex flex-col items-center gap-1 text-primary" href="/">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">book_2</span>
+        <span class="text-[10px] font-bold uppercase tracking-wider">Teme</span>
+      </a>
+      <a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="/formulas">
+        <span class="material-symbols-outlined">functions</span>
+        <span class="text-[10px] font-bold uppercase tracking-wider">Formule</span>
+      </a>
+      <a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="/labs">
+        <span class="material-symbols-outlined">biotech</span>
+        <span class="text-[10px] font-bold uppercase tracking-wider">Laborator</span>
+      </a>
+      <a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="/profile">
+        <span class="material-symbols-outlined">account_circle</span>
+        <span class="text-[10px] font-bold uppercase tracking-wider">Profil</span>
+      </a>
+    </div>
+  </nav>
+</BaseLayout>

@@ -1,0 +1,88 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e5]: science
+      - heading "Fizica pentru clasa a VI-a" [level=1] [ref=e6]
+      - paragraph [ref=e7]: Descoperă lumea fizicii într-un mod interactiv și distractiv!
+  - generic [ref=e9]:
+    - generic [ref=e10]: search
+    - textbox "Caută teme, formule, experimente..." [ref=e11]
+  - main [ref=e12]:
+    - heading "auto_stories Capitole" [level=2] [ref=e13]:
+      - generic [ref=e14]: auto_stories
+      - text: Capitole
+    - generic [ref=e15]:
+      - link "scale Mecanică Studiul masei, volumului și densității corpurilor folder 1 secțiuni article 3 teme" [ref=e16] [cursor=pointer]:
+        - /url: /chapters/mecanica
+        - generic [ref=e18]:
+          - generic [ref=e20]: scale
+          - generic [ref=e21]:
+            - heading "Mecanică" [level=3] [ref=e22]
+            - paragraph [ref=e23]: Studiul masei, volumului și densității corpurilor
+        - generic [ref=e25]:
+          - generic [ref=e26]:
+            - generic [ref=e27]: folder
+            - generic [ref=e28]: 1 secțiuni
+          - generic [ref=e29]:
+            - generic [ref=e30]: article
+            - generic [ref=e31]: 3 teme
+      - link "local_fire_department Fenomene termice Studiul temperaturii, căldurii și efectele lor asupra corpurilor folder 4 secțiuni article 13 teme" [ref=e32] [cursor=pointer]:
+        - /url: /chapters/fenomene-termice
+        - generic [ref=e34]:
+          - generic [ref=e36]: local_fire_department
+          - generic [ref=e37]:
+            - heading "Fenomene termice" [level=3] [ref=e38]
+            - paragraph [ref=e39]: Studiul temperaturii, căldurii și efectele lor asupra corpurilor
+        - generic [ref=e41]:
+          - generic [ref=e42]:
+            - generic [ref=e43]: folder
+            - generic [ref=e44]: 4 secțiuni
+          - generic [ref=e45]:
+            - generic [ref=e46]: article
+            - generic [ref=e47]: 13 teme
+    - generic [ref=e48]:
+      - link "functions Formule Toate formulele" [ref=e49] [cursor=pointer]:
+        - /url: /formulas
+        - generic [ref=e50]: functions
+        - heading "Formule" [level=3] [ref=e51]
+        - paragraph [ref=e52]: Toate formulele
+      - link "biotech Laborator Experimente" [ref=e53] [cursor=pointer]:
+        - /url: /labs
+        - generic [ref=e54]: biotech
+        - heading "Laborator" [level=3] [ref=e55]
+        - paragraph [ref=e56]: Experimente
+  - navigation [ref=e57]:
+    - generic [ref=e58]:
+      - link "book_2 Teme" [ref=e59] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e60]: book_2
+        - generic [ref=e61]: Teme
+      - link "functions Formule" [ref=e62] [cursor=pointer]:
+        - /url: /formulas
+        - generic [ref=e63]: functions
+        - generic [ref=e64]: Formule
+      - link "biotech Laborator" [ref=e65] [cursor=pointer]:
+        - /url: /labs
+        - generic [ref=e66]: biotech
+        - generic [ref=e67]: Laborator
+      - link "account_circle Profil" [ref=e68] [cursor=pointer]:
+        - /url: /profile
+        - generic [ref=e69]: account_circle
+        - generic [ref=e70]: Profil
+  - generic [ref=e73]:
+    - button "Menu" [ref=e74]:
+      - img [ref=e76]
+      - generic: Menu
+    - button "Inspect" [ref=e80]:
+      - img [ref=e82]
+      - generic: Inspect
+    - button "Audit" [ref=e84]:
+      - img [ref=e86]
+      - generic: Audit
+    - button "Settings" [ref=e89]:
+      - img [ref=e91]
+      - generic: Settings
+```

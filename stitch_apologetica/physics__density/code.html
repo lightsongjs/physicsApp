@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#257bf4",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101722",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<title>Density (ρ) - Physics for 6th Grade</title>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<!-- Top Navigation & Search -->
+<header class="sticky top-0 z-50 bg-white dark:bg-background-dark/90 backdrop-blur-md border-b border-primary/10 px-4 py-3">
+<div class="max-w-md mx-auto flex items-center gap-3">
+<button class="p-2 hover:bg-primary/10 rounded-full transition-colors">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<div class="flex-1 relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-xl focus:ring-2 focus:ring-primary text-sm transition-all" placeholder="Search physics topics..." type="text"/>
+</div>
+</div>
+</header>
+<main class="flex-1 max-w-md mx-auto w-full p-4 space-y-6 pb-24">
+<!-- Title Section -->
+<section class="flex items-center justify-between">
+<h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Density (ρ)</h1>
+<div class="bg-primary/10 p-2 rounded-lg">
+<span class="material-symbols-outlined text-primary">science</span>
+</div>
+</section>
+<!-- Big Formula Card -->
+<section class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-primary/5 overflow-hidden">
+<div class="p-6 text-center">
+<div class="text-5xl font-bold mb-4 flex items-center justify-center gap-2">
+<span class="text-slate-900 dark:text-white">ρ</span>
+<span class="text-slate-400">=</span>
+<div class="flex flex-col items-center">
+<a class="text-primary hover:underline underline-offset-4 decoration-2" href="#">m</a>
+<div class="h-1 w-12 bg-slate-300 dark:bg-slate-600 rounded-full my-1"></div>
+<a class="text-primary hover:underline underline-offset-4 decoration-2" href="#">V</a>
+</div>
+</div>
+<p class="text-slate-500 text-sm italic">Click <span class="text-primary font-medium underline">m</span> for Mass or <span class="text-primary font-medium underline">V</span> for Volume to learn more.</p>
+</div>
+<div class="bg-primary px-6 py-3 flex items-center justify-between text-white">
+<span class="text-sm font-medium">Core Concept</span>
+<span class="material-symbols-outlined text-sm">info</span>
+</div>
+</section>
+<!-- Definition & Characteristics -->
+<div class="grid grid-cols-1 gap-4">
+<div class="bg-white dark:bg-slate-800 p-5 rounded-xl border border-primary/5 shadow-sm">
+<h3 class="font-bold text-lg mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">menu_book</span>
+                    Definition
+                </h3>
+<p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                    A measure of how much mass is contained in a given volume. It tells us how "compact" an object is.
+                </p>
+</div>
+<div class="bg-white dark:bg-slate-800 p-5 rounded-xl border border-primary/5 shadow-sm">
+<h3 class="font-bold text-lg mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">list_alt</span>
+                    Key Characteristics
+                </h3>
+<ul class="space-y-3">
+<li class="flex items-center gap-3 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-primary text-sm bg-primary/10 rounded-full p-1">check</span>
+<span>Scalar quantity</span>
+</li>
+<li class="flex items-center gap-3 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-primary text-sm bg-primary/10 rounded-full p-1">check</span>
+<span>SI unit is <b>kg/m³</b></span>
+</li>
+</ul>
+</div>
+</div>
+<!-- Solved Problem Section -->
+<section class="bg-white dark:bg-slate-800 rounded-xl border-l-4 border-primary shadow-sm overflow-hidden">
+<div class="p-5">
+<h3 class="font-bold text-lg mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">calculate</span>
+                    Solved Problem
+                </h3>
+<div class="space-y-4">
+<div class="bg-background-light dark:bg-slate-900/50 p-4 rounded-lg">
+<p class="text-sm font-medium text-slate-500 mb-1">Question:</p>
+<p class="text-slate-800 dark:text-slate-200">Calculate the density of a 100g block with a volume of 50cm³.</p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1">
+<p class="text-xs font-bold text-primary uppercase">Given</p>
+<p class="text-sm">m = 100g</p>
+<p class="text-sm">V = 50cm³</p>
+</div>
+<div class="space-y-1 text-right">
+<p class="text-xs font-bold text-primary uppercase">Formula</p>
+<p class="text-sm italic">ρ = m / V</p>
+</div>
+</div>
+<div class="border-t border-dashed border-slate-200 dark:border-slate-700 pt-4">
+<p class="text-xs font-bold text-primary uppercase mb-2">Step-by-step Solution</p>
+<p class="text-sm mb-1">ρ = 100g / 50cm³</p>
+<p class="text-lg font-bold text-slate-900 dark:text-white">ρ = 2 g/cm³</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Fun Fact Card -->
+<section class="relative overflow-hidden bg-primary rounded-xl p-5 text-white shadow-lg shadow-primary/20">
+<div class="relative z-10 flex items-start gap-4">
+<div class="bg-white/20 p-2 rounded-lg backdrop-blur-sm">
+<span class="material-symbols-outlined text-white text-2xl">auto_awesome</span>
+</div>
+<div>
+<h3 class="font-bold text-lg mb-1">Fun Fact!</h3>
+<p class="text-white/90 text-sm leading-relaxed">
+                        Did you know Saturn is so less dense than water that it would float in a giant bathtub?
+                    </p>
+</div>
+</div>
+<!-- Abstract background shape -->
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-white/10 rounded-full blur-2xl"></div>
+</section>
+<!-- Quiz Section -->
+<section class="bg-white dark:bg-slate-800 p-5 rounded-xl border border-primary/5 shadow-sm">
+<h3 class="font-bold text-lg mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">quiz</span>
+                Check your understanding
+            </h3>
+<div class="space-y-4">
+<p class="text-slate-700 dark:text-slate-200 font-medium">
+                    If mass increases but volume stays the same, what happens to the density?
+                </p>
+<div class="space-y-2">
+<label class="flex items-center gap-3 p-3 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer hover:bg-primary/5 transition-colors">
+<input class="w-4 h-4 text-primary focus:ring-primary border-slate-300" name="quiz" type="radio"/>
+<span class="text-sm">Density increases</span>
+</label>
+<label class="flex items-center gap-3 p-3 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer hover:bg-primary/5 transition-colors">
+<input class="w-4 h-4 text-primary focus:ring-primary border-slate-300" name="quiz" type="radio"/>
+<span class="text-sm">Density decreases</span>
+</label>
+<label class="flex items-center gap-3 p-3 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer hover:bg-primary/5 transition-colors">
+<input class="w-4 h-4 text-primary focus:ring-primary border-slate-300" name="quiz" type="radio"/>
+<span class="text-sm">Density stays the same</span>
+</label>
+</div>
+<button class="w-full bg-primary text-white font-bold py-3 rounded-xl hover:bg-primary/90 transition-all shadow-md shadow-primary/20">
+                    Check Answer
+                </button>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white dark:bg-background-dark border-t border-slate-200 dark:border-slate-800 px-6 py-3 flex justify-between items-center z-50">
+<div class="max-w-md mx-auto w-full flex justify-between">
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">book_2</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Topics</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">functions</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Formulas</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">biotech</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Lab</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Profile</span>
+</a>
+</div>
+</nav>
+</body></html>

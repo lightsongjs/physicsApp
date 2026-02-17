@@ -1,0 +1,67 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  symbol?: string;
+  icon: string;
+}
+
+const { title, symbol, icon } = Astro.props;
+---
+
+<BaseLayout title={`${title} - Fizica pentru clasa a VI-a`}>
+  <!-- Top Navigation & Search -->
+  <header class="sticky top-0 z-50 bg-white dark:bg-background-dark/90 backdrop-blur-md border-b border-primary/10 px-4 py-3">
+    <div class="max-w-md mx-auto flex items-center gap-3">
+      <a href="/" class="p-2 hover:bg-primary/10 rounded-full transition-colors">
+        <span class="material-symbols-outlined text-primary">arrow_back</span>
+      </a>
+      <div class="flex-1 relative">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+        <input
+          class="w-full pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-xl focus:ring-2 focus:ring-primary text-sm transition-all"
+          placeholder="Caută în fizică..."
+          type="text"
+        />
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-md mx-auto w-full p-4 space-y-6 pb-24">
+    <!-- Title Section -->
+    <section class="flex items-center justify-between">
+      <h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+        {title} {symbol && `(${symbol})`}
+      </h1>
+      <div class="bg-primary/10 p-2 rounded-lg">
+        <span class="material-symbols-outlined text-primary">{icon}</span>
+      </div>
+    </section>
+
+    <!-- Content Slot -->
+    <slot />
+  </main>
+
+  <!-- Bottom Navigation Bar -->
+  <nav class="fixed bottom-0 left-0 right-0 bg-white dark:bg-background-dark border-t border-slate-200 dark:border-slate-800 px-6 py-3 flex justify-between items-center z-50">
+    <div class="max-w-md mx-auto w-full flex justify-between">
+      <a class="flex flex-col items-center gap-1 text-primary" href="/">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">book_2</span>
+        <span class="text-[10px] font-bold uppercase tracking-wider">Teme</span>
+      </a>
+      <a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="/formulas">
+        <span class="material-symbols-outlined">functions</span>
+        <span class="text-[10px] font-bold uppercase tracking-wider">Formule</span>
+      </a>
+      <a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="/labs">
+        <span class="material-symbols-outlined">biotech</span>
+        <span class="text-[10px] font-bold uppercase tracking-wider">Laborator</span>
+      </a>
+      <a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="/profile">
+        <span class="material-symbols-outlined">account_circle</span>
+        <span class="text-[10px] font-bold uppercase tracking-wider">Profil</span>
+      </a>
+    </div>
+  </nav>
+</BaseLayout>
